@@ -1,0 +1,29 @@
+const express = require('express');
+const app = express();
+const instrumentos = require('./instrumentos.json');
+
+// Para que la API entienda JSON
+app.use(express.json());
+
+// Ruta principal
+app.get('/', (req, res) => {
+    res.send('🎸 ¡Mi API de instrumentos está viva!');
+});
+
+// Ruta para ver todos los instrumentos
+app.get('/api/instrumentos', (req, res) => {
+    res.json(instrumentos);
+});
+
+// Ruta para ver un instrumento por su ID
+app.get('/api/instrumentos/:id', (req, res) => {
+    const instrumento = instrumentos.find(i => i.id === parseInt(req.params.id));
+    if (!instrumento) return res.status(404).send('No lo encontré, bro.');
+    res.json(instrumento);
+});
+
+// Encender el servidor
+const PORT = 3000;
+app.listen(PORT, () => {
+    console.log(`Servidor en: http://localhost:${PORT}`);
+});

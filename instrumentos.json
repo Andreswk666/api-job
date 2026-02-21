@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "nombre": "Guitarra Eléctrica",
+    "tipo": "Cuerda",
+    "marca": "Fender",
+    "descripcion": "Un clásico del rock. Cuerpo de fresno y mástil de arce, perfecta para solos legendarios.",
+    "imagen": "https://images.unsplash.com/photo-1550291652-6ea9114a47b1?w=500",
+    "precio": 1200
+  },
+  {
+    "id": 2,
+    "nombre": "Batería Acústica",
+    "tipo": "Percusión",
+    "marca": "Pearl",
+    "descripcion": "Set completo de 5 piezas con herrajes reforzados. Sonido potente y definido.",
+    "imagen": "https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=500",
+    "precio": 850
+  },
+  {
+    "id": 3,
+    "nombre": "Teclado Sintetizador",
+    "tipo": "Teclado",
+    "marca": "Korg",
+    "descripcion": "Polifónico con 37 teclas. Ideal para crear texturas electrónicas y pads profundos.",
+    "imagen": "teclado.jpg",
+    "precio": 450
+  },
+  {
+    "id": 4,
+    "nombre": "Gibson",
+    "tipo": "Bajo Eléctrico",
+    "descripcion": "Sonido profundo y potente, ideal para jazz y rock.",
+    "precio": 950,
+    "imagen": "bajo.jpg"
+}
+]

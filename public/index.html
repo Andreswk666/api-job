@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Store - Dark Mode</title>
+    <style>
+        /* ESTILOS MODO OSCURO */
+        body { 
+            font-family: 'Segoe UI', sans-serif; 
+            background-color: #0f172a; /* Azul muy oscuro/negro */
+            color: #f8fafc; 
+            margin: 0; 
+            padding: 20px; 
+        }
+
+        h1 { text-align: center; color: #38bdf8; text-shadow: 0 0 10px rgba(56, 189, 248, 0.3); }
+
+        /* SECCIÓN DE ACCESO ARRIBA */
+        .auth-container { 
+            display: flex; 
+            justify-content: center; 
+            gap: 20px; 
+            margin-bottom: 40px; 
+            padding: 20px;
+            background: #1e293b;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+        .auth-box { 
+            background: #0f172a; 
+            padding: 15px; 
+            border-radius: 8px; 
+            border: 1px solid #38bdf8;
+            width: 280px; 
+        }
+        .auth-box h3 { margin-top: 0; color: #38bdf8; font-size: 1.1rem; }
+        .auth-box input { 
+            width: 90%; 
+            padding: 10px; 
+            margin-bottom: 10px; 
+            border: 1px solid #334155; 
+            border-radius: 6px; 
+            background: #1e293b;
+            color: white;
+        }
+        .auth-box button { 
+            width: 100%; 
+            padding: 10px; 
+            background: #0284c7; 
+            color: white; 
+            border: none; 
+            border-radius: 6px; 
+            cursor: pointer; 
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .auth-box button:hover { background: #38bdf8; transform: scale(1.02); }
+
+        /* DISEÑO DEL BUSCADOR */
+        .buscador-container { text-align: center; margin-bottom: 40px; }
+        #inputBusqueda { 
+            padding: 12px 25px; 
+            width: 400px; 
+            border-radius: 30px; 
+            border: 2px solid #38bdf8; 
+            background: #1e293b;
+            color: white;
+            outline: none; 
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+        }
+
+        /* CONTENEDOR DE TARJETAS */
+        #contenedor-instrumentos { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+            gap: 25px; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+
+        /* ESTILO DE CADA TARJETA */
+        .instrumento-card { 
+            background: #1e293b; 
+            padding: 20px; 
+            border-radius: 15px; 
+            border: 1px solid #334155;
+            text-align: center;
+            transition: 0.3s;
+        }
+        .instrumento-card:hover { 
+            transform: translateY(-10px); 
+            border-color: #38bdf8;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+        .instrumento-card img { width: 100%; height: 200px; object-fit: cover; border-radius: 10px; }
+        .instrumento-card h2 { font-size: 1.3rem; color: #f8fafc; margin: 15px 0 10px; }
+        .instrumento-card p { color: #94a3b8; font-size: 0.95rem; height: 50px; }
+        .instrumento-card .precio { font-weight: bold; color: #38bdf8; font-size: 1.4rem; }
+    </style>
+</head>
+<body>
+
+    <h1>🎸 Music Store - Admin Panel</h1>
+
+    <div class="auth-container">
+        <div class="auth-box">
+            <h3>📝 Registro</h3>
+            <input type="text" id="reg-usuario" placeholder="Usuario">
+            <input type="password" id="reg-clave" placeholder="Contraseña">
+            <button onclick="registrarUsuario()">Crear Cuenta</button>
+        </div>
+
+        <div class="auth-box">
+            <h3>🔑 Login</h3>
+            <input type="text" id="login-usuario" placeholder="Usuario">
+            <input type="password" id="login-clave" placeholder="Contraseña">
+            <button onclick="iniciarSesion()">Entrar</button>
+        </div>
+    </div>
+
+    <div class="buscador-container">
+        <input type="text" id="inputBusqueda" onkeyup="buscarInstrumento()" placeholder="🔍 Buscar instrumento...">
+    </div>
+
+    <div id="contenedor-instrumentos"></div>
+
+    <script>
+        function cargarInstrumentos() {
+            fetch('/api/instrumentos')
+                .then(res => res.json())
+                .then(data => {
+                    const contenedor = document.getElementById('contenedor-instrumentos');
+                    contenedor.innerHTML = ''; 
+                    data.forEach(ins => {
+                        const card = document.createElement('div');
+                        card.classList.add('instrumento-card');
+                        card.innerHTML = `
+                            <img src="${ins.imagen}" alt="${ins.nombre}">
+                            <h2>${ins.nombre}</h2>
+                            <p>${ins.descripcion}</p>
+                            <div class="precio">$${ins.precio}</div>
+                        `;
+                        contenedor.appendChild(card);
+                    });
+                });
+        }
+
+        function buscarInstrumento() {
+            const texto = document.getElementById('inputBusqueda').value.toLowerCase();
+            const tarjetas = document.querySelectorAll('.instrumento-card');
+            tarjetas.forEach(tarjeta => {
+                const nombre = tarjeta.querySelector('h2').innerText.toLowerCase();
+                tarjeta.style.display = nombre.includes(texto) ? "block" : "none";
+            });
+        }
+
+        function registrarUsuario() {
+            const usuario = document.getElementById('reg-usuario').value;
+            const clave = document.getElementById('reg-clave').value;
+            fetch('/api/registro', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ usuario, clave })
+            }).then(res => res.json()).then(data => alert(data.mensaje));
+        }
+
+        function iniciarSesion() {
+            const usuario = document.getElementById('login-usuario').value;
+            const clave = document.getElementById('login-clave').value;
+            fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ usuario, clave })
+            }).then(res => res.json()).then(data => alert(data.mensaje));
+        }
+
+        cargarInstrumentos();
+    </script>
+</body>
+</html>
